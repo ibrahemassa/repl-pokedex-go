@@ -14,6 +14,7 @@ type config struct {
 	next          string
 	previous      string
 	pokeApiClient pokeApi.Client
+	caughtPokemon map[string]pokeApi.Pokemon
 }
 
 func cleanInput(text string) []string {
@@ -27,6 +28,6 @@ func cleanInput(text string) []string {
 
 func main() {
 	pokeApiClient := pokeApi.NewClient(5*time.Second, 5*time.Minute)
-	conf := &config{next: "https://pokeapi.co/api/v2/location-area", pokeApiClient: pokeApiClient}
+	conf := &config{next: "https://pokeapi.co/api/v2/location-area", pokeApiClient: pokeApiClient, 		caughtPokemon: map[string]pokeApi.Pokemon{},}
 	repl(conf)
 }

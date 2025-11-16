@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func repl(conf *config) {
@@ -15,9 +16,14 @@ func repl(conf *config) {
 		fmt.Printf("Pokedex > ")
 		scanner.Scan()
 		input = scanner.Text()
-		command, ok := commands[input]
+		input := strings.SplitN(input, " ", 2)
+		command, ok := commands[input[0]]
 		if ok {
-			command.callback(conf)
+			if len(input) > 1 {
+				command.callback(conf, &input[1])
+			} else {
+				command.callback(conf, nil)
+			}
 		} else {
 			fmt.Println("Unkown command")
 		}

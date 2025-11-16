@@ -1,6 +1,6 @@
 package pokeApi
 
-import(
+import (
 	"net/http"
 	"time"
 
